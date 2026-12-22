@@ -119,7 +119,16 @@ The first launch asks which stores you shop at and whether to start with a few s
 
 ## Privacy
 
-Everything is stored on your phone. If a saved file ever can't be read, the app keeps a copy in a Recovered folder and tells you, rather than starting over, and changes made from the widget, Siri or the share sheet are merged with the app's instead of overwriting them. Receipts, recipe photos, dictation (where supported) and the on-device language model all run on the device. Live Sync talks only to phones on the same network that use your household code, encrypted, and the code itself is never broadcast. Spotlight entries stay in the phone's own search index. The app has no account and no server. It contacts the internet only to look up a barcode (the number only, which also returns allergens and size) and to fetch a recipe page when you enter its address or share it from Safari.
+Everything is stored on your phone, and copied to iCloud only if you turn on iCloud Sync or Family Sharing. That includes any store locations you've saved, but not item photos, which stay on the phone. The full [privacy policy](https://software.withsasquatch.com/makingroceries/privacy/) is built from [docs/privacy-policy.md](docs/privacy-policy.md).
+
+If a saved file ever can't be read, the app keeps a copy in a Recovered folder and tells you, rather than starting over, and changes made from the widget, Siri or the share sheet are merged with the app's instead of overwriting them. Receipts, recipe photos, dictation (where supported) and the on-device language model all run on the device. Live Sync talks directly to nearby phones that use your household code, over Wi-Fi or Bluetooth, encrypted, and the code itself is never broadcast. Spotlight entries stay in the phone's own search index.
+
+The app has no account, no server, no ads and no analytics. It contacts the internet only for:
+- **Barcode lookups**: the barcode number goes to Open Food Facts, which returns the name, size and allergens. Like any website, it can see the IP address the request came from.
+- **Recipe pages**: fetched when you enter an address or share a page from Safari.
+- **iCloud Sync and Family Sharing**, if you turn them on.
+- **Google Calendar**, if you connect it, in builds that have a client ID set.
+- **Dictation**, on devices that can't recognize speech themselves: Apple's servers may process the audio.
 
 ## Building it
 
