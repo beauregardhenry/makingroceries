@@ -3,7 +3,8 @@ import UserNotifications
 import WidgetKit
 
 /// Notifies you when you arrive at a store that has items on its list.
-/// Locations stay on the device; nothing is sent anywhere.
+/// Your position is only used on the device. A location saved for a store is part of the store, so iCloud Sync,
+/// Family Sharing and backups include it.
 @MainActor
 final class ArrivalReminders: NSObject, CLLocationManagerDelegate, UNUserNotificationCenterDelegate {
     static let shared = ArrivalReminders()
