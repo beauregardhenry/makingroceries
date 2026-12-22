@@ -114,7 +114,7 @@ The first launch asks which stores you shop at and whether to start with a few s
 - **Siri and Shortcuts**: "Add to my list in Makin' Groceries", "Read my grocery list in Makin' Groceries".
 - **Controls**: put **Add to List** or **Start Shopping** in Control Center, on the Lock Screen, or on the Action button. Add to List opens the app with the quick-add bar ready; Start Shopping opens Shopping Mode on the store you're at.
 - **Spotlight**: search from the Home Screen to find a saved meal, an item on your list, or something you've bought before. Tapping a past item opens the quick-add bar with it typed in.
-- **Arrival reminders**: save a store's location and get a notification listing what you need when you arrive. Locations stay on the device.
+- **Arrival reminders**: save a store's location and get a notification listing what you need when you arrive. A saved location is kept with the store's other details, so iCloud Sync, Family Sharing and backups include it if you use them; otherwise it stays on the device.
 - Share the list as text, undo Clear Done, back up and restore everything to a file, a list color in Settings (grey, five tints, a custom color, or Dark). Colors sit on top of light mode, and Dark is the only choice that switches the whole app to dark mode.
 
 ## Privacy

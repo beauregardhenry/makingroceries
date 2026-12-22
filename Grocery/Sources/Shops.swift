@@ -251,7 +251,7 @@ struct ShopMapView: View {
                 } header: {
                     Text("Arrival reminder")
                 } footer: {
-                    Text("Tap while you're at the store. When you arrive later, you get a notification listing what's on this store's list. For this to work with the app closed, choose \"Always\" for location. Your location never leaves this device.")
+                    Text("Tap while you're at the store. When you arrive later, you get a notification listing what's on this store's list. For this to work with the app closed, choose \"Always\" for location. The store's location is saved with its other details, so iCloud Sync, Family Sharing and backups include it if you use them.")
                 }
 
                 Section {

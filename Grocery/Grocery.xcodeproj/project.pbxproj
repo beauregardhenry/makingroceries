@@ -1341,7 +1341,7 @@
 				INFOPLIST_FILE = Sources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Makin' Groceries";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Makin' Groceries uses the camera to scan product barcodes.";
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Makin' Groceries uses your location to remind you of your list when you arrive at a store you've set up, even when the app is closed. Your location stays on this device.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Makin' Groceries uses your location to remind you of your list when you arrive at a store you've set up, even when the app is closed. Store locations you save are copied to iCloud only if you use iCloud Sync or Family Sharing.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Makin' Groceries uses your location to remember where a store is, so it can remind you of your list when you arrive.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Makin' Groceries listens when you tap the microphone to add items by voice.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Makin' Groceries turns your voice into list items. It uses on-device recognition when your iPhone supports it.";
@@ -1458,7 +1458,7 @@
 				INFOPLIST_FILE = Sources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Makin' Groceries";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Makin' Groceries uses the camera to scan product barcodes.";
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Makin' Groceries uses your location to remind you of your list when you arrive at a store you've set up, even when the app is closed. Your location stays on this device.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Makin' Groceries uses your location to remind you of your list when you arrive at a store you've set up, even when the app is closed. Store locations you save are copied to iCloud only if you use iCloud Sync or Family Sharing.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Makin' Groceries uses your location to remember where a store is, so it can remind you of your list when you arrive.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Makin' Groceries listens when you tap the microphone to add items by voice.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Makin' Groceries turns your voice into list items. It uses on-device recognition when your iPhone supports it.";
