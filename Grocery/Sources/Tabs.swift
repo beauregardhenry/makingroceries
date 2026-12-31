@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// The app's four areas. The list is where you spend most of your time; the others gather what used to
@@ -258,6 +259,7 @@ struct SettingsView: View {
     @AppStorage("customColor") private var customHex = "34C759"
     @State private var sheet: AppSheet?
     @Environment(FamilySync.self) private var family
+    @State private var managingSubscription = false
 
     private var familyDetail: String {
         switch family.role {
@@ -300,10 +302,15 @@ struct SettingsView: View {
                            detail: HouseholdSync.enabled ? "On" : "One list with your household", tint: .green) { sheet = .sync }
                     HubRow(title: "Back Up & Restore", systemImage: "externaldrive", detail: nil, tint: .gray) { sheet = .backup }
                 }
+                Section {
+                    HubRow(title: "Subscription", systemImage: "creditcard", detail: "See when it renews, or cancel",
+                           tint: .brand) { managingSubscription = true }
+                }
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .manageSubscriptionsSheet(isPresented: $managingSubscription)
             .sheet(item: $sheet) { sheet in
                 switch sheet {
                 case .icons: AppIconView()

@@ -47,6 +47,7 @@ struct AddItemIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        guard SubscriptionAccess.isActive() else { return .result(dialog: "\(SubscriptionAccess.neededMessage)") }
         let entries = QuickAdd.parse(items)
         guard !entries.isEmpty else { return .result(dialog: "I didn't catch an item to add.") }
         let store = GroceryStore()
@@ -71,6 +72,7 @@ struct ReadListIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        guard SubscriptionAccess.isActive() else { return .result(dialog: "\(SubscriptionAccess.neededMessage)") }
         let items = GroceryStore().widgetItems(shopID: shop?.id)
         guard !items.isEmpty else { return .result(dialog: "Your list is empty.") }
         let spoken = items.prefix(12).map { $0.quantity > 1 ? "\($0.quantity) \($0.name)" : $0.name }

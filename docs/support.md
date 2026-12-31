@@ -9,6 +9,19 @@ It helps to include:
 
 To find Settings in the app, open the List tab, tap the **⋯** button at the top, then **Settings**.
 
+## Subscription
+**What does it cost?** The app is free to download and needs a yearly subscription to use. The purchase screen shows the price where you live. Apple charges your App Store account and renews it each year until you cancel.
+
+**Does it cover my family?** Yes. One subscription covers up to five other people in your Apple Family Sharing group. On the subscriber's device, open Settings, tap your name, then **Subscriptions**, and check that sharing with family is on. Anyone outside that group needs their own subscription.
+
+**How do I cancel?** In the app, go to Settings › Subscription. You can also open your device's Settings app, tap your name, then **Subscriptions**. Cancel at least a day before it renews. You can keep using the app until the time you've paid for runs out.
+
+**What happens to my lists if it ends?** They stay on your device. The purchase screen has a **Back Up My Lists** button, and everything is there if you subscribe again.
+
+**I've already subscribed, but the app is asking again.** Check that you're signed in to the App Store with the account you subscribed with, then tap **Restore Purchases** on the purchase screen.
+
+**How do I get a refund?** Ask Apple at [reportaproblem.apple.com](https://reportaproblem.apple.com/).
+
 ## iCloud Sync
 **How do I get my lists on my other devices?** Turn on Settings › iCloud Sync on each device, signed in to the same iCloud account. It's off until you turn it on.
 
@@ -19,7 +32,7 @@ To find Settings in the app, open the List tab, tap the **⋯** button at the to
 **Why is an item's photo missing on my other device?** Item photos don't sync. They stay on the device where you added them.
 
 ## Family Sharing
-**How do I share my list?** Go to Settings › Family Sharing, tap **Share My List with Family**, and send the invite by Messages or Mail. Each person needs the app and an iCloud account, and joins by opening the invite on their own device.
+**How do I share my list?** Go to Settings › Family Sharing, tap **Share My List with Family**, and send the invite by Messages or Mail. Each person needs the app and an iCloud account, and joins by opening the invite on their own device. One subscription covers everyone in your Apple Family Sharing group; anyone else needs their own.
 
 **What do they see?** Everything except item photos: the list, stores, meals, the kitchen, prices, spending, the budget, allergies, family sizes and Save Up goals. Everyone who joins can add, change and check things off.
 

@@ -7,6 +7,7 @@ struct GroceryApp: App {
     @State private var sync = HouseholdSync()
     @State private var cloud = CloudSync()
     @State private var family = FamilySync.shared
+    @State private var subscription = SubscriptionStatus()
     // Hands Family Sharing invites opened from Messages or Mail to the app.
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @Environment(\.scenePhase) private var scenePhase
@@ -25,11 +26,13 @@ struct GroceryApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            SubscriptionGate { RootView() }
                 .environment(store)
                 .environment(sync)
                 .environment(cloud)
                 .environment(family)
+                .environment(subscription)
+                .task { await subscription.start() }
                 .task {
                     // Typing changes a list on every keystroke; write it once you pause instead.
                     store.saveDelay = 0.5
@@ -54,6 +57,7 @@ struct GroceryApp: App {
                 .onChange(of: scenePhase) { _, phase in
                     // Live sync only runs while the app is open; iOS stops it in the background anyway.
                     if phase == .active {
+                        Task { await subscription.refresh() }
                         sync.start(store: store, name: myName)
                         cloud.start(store: store)
                         family.start(store: store)
@@ -68,7 +72,8 @@ struct GroceryApp: App {
                 .onOpenURL { url in
                     if let export = GroceryStore.readExport(from: url) { incoming = IncomingList(export: export) }
                 }
-                .sheet(item: $incoming) { ImportListView(incoming: $0).environment(store) }
+                // A list opened before subscribing waits, and is offered once there's a subscription.
+                .sheet(item: Binding(get: { subscription.state == .active ? incoming : nil }, set: { incoming = $0 })) { ImportListView(incoming: $0).environment(store) }
                 .alert("Family Sharing", isPresented: Binding(get: { family.notice != nil }, set: { if !$0 { family.notice = nil } })) {
                     Button("OK") { family.notice = nil }
                 } message: {
