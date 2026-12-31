@@ -1,6 +1,6 @@
 # Privacy Policy for Makin' Groceries
 
-_Last updated: December 21, 2026_
+_Last updated: December 31, 2026_
 
 Makin' Groceries is a grocery list app for iPhone and iPad. This policy says what the app does with your information. The short version: **your data stays on your devices and, if you turn on syncing or sharing, in iCloud. I don't run any servers, I don't collect your data, and there is no advertising, tracking or analytics in the app.**
 
@@ -45,6 +45,7 @@ Each is optional, and the app works without them.
 4. **Family Sharing**, if you share a list or join one, as described above.
 5. **Google Calendar**, if you connect it, as described above.
 6. **Voice entry**, if your device can't recognize speech on its own, as described above.
+7. **Your subscription.** The app asks Apple's App Store whether you have a subscription, and Apple handles the payment. I never see your name, your Apple account or your card. Apple gives me sales totals, which don't say who bought.
 
 Suggestions such as "What can I cook?" and aisle guesses use Apple's on-device intelligence on supported devices. Nothing is sent to a server for them.
 

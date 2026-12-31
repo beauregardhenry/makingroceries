@@ -8,7 +8,7 @@ settings:
     DEVELOPMENT_TEAM: 8K5724Q6WR
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "15"
+    CURRENT_PROJECT_VERSION: "16"
     # The Google OAuth client ID for Google Calendar sign-in (see docs/google-calendar-setup.md). Not a secret.
     # Empty keeps the Google option off.
     GOOGLE_CLIENT_ID: ""
@@ -144,7 +144,11 @@ targets:
   GroceryUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [Tests/GroceryUITests]
+    sources:
+      - Tests/GroceryUITests
+      # A pretend App Store for the purchase tests, and for Run in Xcode (see the Grocery scheme).
+      - path: Subscription.storekit
+        buildPhase: resources
     dependencies:
       - target: Grocery
     settings:
@@ -191,6 +195,7 @@ schemes:
         ShareExtension: all
     run:
       config: Debug
+      storeKitConfiguration: Subscription.storekit
     test:
       config: Debug
       gatherCoverageData: true

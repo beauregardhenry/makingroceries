@@ -99,7 +99,7 @@ The first launch asks which stores you shop at and whether to start with a few s
 - **Typing names**: every name you enter (items, stores, meals, aisles, people, goals, allergies) is saved in title case, with each word starting with a capital letter. Singular and plural count as the same thing, so adding "apples" when "Apple" is on the list raises its count instead of adding it twice. When a name looks misspelled, a **Did you mean…?** line appears under the field (on the add bar and in Add Item); tap it to use the fix, or ignore it to keep what you typed. Names you've used before are checked first, and words you've already used, like brand names, are never flagged.
 - **Press and hold for actions**: every row's actions (delete, move, mark used, put back and so on) are in its press-and-hold menu; nothing in the app hides actions behind a swipe.
 - **Send a list to family without iCloud**: share your list as a small file by iMessage, AirDrop or email. When they open it in their copy of the app, new items are added, anything already bought is marked bought, and nothing is removed or added twice. It isn't live syncing, and needs no developer account.
-- **Family Sharing** (Settings › Family Sharing): one list shared with family members on their own Apple IDs, from anywhere. Tap **Share My List with Family** and invite people by Messages or Mail; when they open the invite on their phone, they're on your list, and items, check-offs and deletions show up for everyone. It shares everything: the list (with Travel, Clothing and Registry), stores, custom aisles, family members and their sizes, Registry people, allergies, meals and the meal plan, Usual items, the kitchen, spending, prices and the monthly budget, and Save Up goals with the monthly amount. Only each phone's color, icon and sync settings stay its own. Joining combines the joiner's list with the family's: nothing is removed, and stores, people and items you both have are listed once. Stopping sharing, or leaving, leaves everyone with the list as it was. It uses CloudKit sharing, so everyone needs iCloud.
+- **Family Sharing** (Settings › Family Sharing): one list shared with family members on their own Apple IDs, from anywhere. Tap **Share My List with Family** and invite people by Messages or Mail; when they open the invite on their phone, they're on your list, and items, check-offs and deletions show up for everyone. It shares everything: the list (with Travel, Clothing and Registry), stores, custom aisles, family members and their sizes, Registry people, allergies, meals and the meal plan, Usual items, the kitchen, spending, prices and the monthly budget, and Save Up goals with the monthly amount. Only each phone's color, icon and sync settings stay its own. Joining combines the joiner's list with the family's: nothing is removed, and stores, people and items you both have are listed once. Stopping sharing, or leaving, leaves everyone with the list as it was. It uses CloudKit sharing, so everyone needs iCloud. One subscription covers an Apple Family Sharing group; anyone outside it needs their own.
 - **iCloud Sync** (Settings › iCloud Sync): your list, stores, meals, history and everything else stay the same on every iPhone, iPad and Mac signed in to your iCloud account, in your private iCloud storage. Turning it on combines this device's lists with iCloud's without removing anything, changes made on two devices at once are merged, and nothing deleted in iCloud is ever deleted from a device. Off until you turn it on.
 - **Live Sync**: phones in the same household keep one list while the app is open on each, directly over Wi-Fi or Bluetooth, with no iCloud or server. Pick a household code and type it on each phone. New items, check-offs, un-checks and deletions are shared, and clearing done items on one phone doesn't bring them back on the other.
 - **Scan to check off**: scan items as they go in the cart and each is checked off your list. The app remembers each barcode after the first scan.
@@ -116,6 +116,7 @@ The first launch asks which stores you shop at and whether to start with a few s
 - **Spotlight**: search from the Home Screen to find a saved meal, an item on your list, or something you've bought before. Tapping a past item opens the quick-add bar with it typed in.
 - **Arrival reminders**: save a store's location and get a notification listing what you need when you arrive. A saved location is kept with the store's other details, so iCloud Sync, Family Sharing and backups include it if you use them; otherwise it stays on the device.
 - Share the list as text, undo Clear Done, back up and restore everything to a file, a list color in Settings (grey, five tints, a custom color, or Dark). Colors sit on top of light mode, and Dark is the only choice that switches the whole app to dark mode.
+- **Subscription**: the app is free to download and opens with a yearly subscription, bought through the App Store, which covers the buyer's Apple Family Sharing group. **Settings › Subscription** shows when it renews and lets you cancel. If it ends, your lists stay on the device and can still be backed up.
 
 ## Privacy
 
@@ -128,6 +129,7 @@ The app has no account, no server, no ads and no analytics. It contacts the inte
 - **Recipe pages**: fetched when you enter an address or share a page from Safari.
 - **iCloud Sync and Family Sharing**, if you turn them on.
 - **Google Calendar**, if you connect it, in builds that have a client ID set.
+- **The App Store**, to check your subscription. Apple handles the payment.
 - **Dictation**, on devices that can't recognize speech themselves: Apple's servers may process the audio.
 
 ## Building it
@@ -140,6 +142,8 @@ cd Grocery
 xcodegen generate
 open Grocery.xcodeproj
 ```
+
+Run in Xcode uses a pretend App Store (`Grocery/Subscription.storekit`), so you can subscribe without paying. The product ID there and in `SubscriptionAccess.yearlyID` must match the one in App Store Connect.
 
 To run on your own iPhone, change these in `Grocery/project.yml`:
 - `DEVELOPMENT_TEAM` to your Apple team ID

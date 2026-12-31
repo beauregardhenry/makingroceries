@@ -4,7 +4,7 @@ struct ShareView: View {
     let readInput: () async -> SharedInput
     let close: () -> Void
 
-    private enum Phase { case loading, ready, failed(String) }
+    private enum Phase { case loading, ready, locked, failed(String) }
 
     @State private var store = GroceryStore()
     @State private var phase: Phase = .loading
@@ -27,6 +27,9 @@ struct ShareView: View {
                     } description: {
                         Text(message)
                     }
+                case .locked:
+                    ContentUnavailableView("Subscription needed", systemImage: "cart",
+                                           description: Text(SubscriptionAccess.neededMessage))
                 case .ready:
                     form
                 }
@@ -63,6 +66,10 @@ struct ShareView: View {
     }
 
     private func load() async {
+        guard SubscriptionAccess.isActive() else {
+            phase = .locked
+            return
+        }
         switch await readInput() {
         case .url(let url):
             switch await RecipeFetcher.fetch(url) {
