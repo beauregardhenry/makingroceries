@@ -2,6 +2,7 @@ import StoreKitTest
 import XCTest
 
 /// Buying, restoring, expiring and refunding, against the pretend App Store in Subscription.storekit.
+/// Skipped on simulators where that store is broken, which includes GitHub's; run them on iOS 26.2 before a release.
 @MainActor
 final class SubscriptionUITests: XCTestCase {
     private static let yearly = "com.beauregardhenry.makingroceries.yearly"
@@ -11,6 +12,9 @@ final class SubscriptionUITests: XCTestCase {
     override func setUp() async throws {
         try await super.setUp()
         continueAfterFailure = false
+        let os = ProcessInfo.processInfo.operatingSystemVersion
+        try XCTSkipIf(os.majorVersion == 26 && (3...5).contains(os.minorVersion),
+                      "The pretend App Store refuses every purchase (notEntitled) on iOS 26.3 to 26.5 simulators")
         session = try SKTestSession(configurationFileNamed: "Subscription")
         session.resetToDefaultState()
         session.clearTransactions()
