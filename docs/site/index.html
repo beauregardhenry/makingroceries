@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Makin’ Groceries, a grocery list in the order you walk the store</title>
+<meta name="description" content="A grocery list for iPhone and iPad that puts itself in the order you walk the aisles, store by store. It tracks prices too, with no ads and no account. Try it on this page.">
+<!--out--><meta name="apple-itunes-app" content="app-id={{APPID}}"><!--/out-->
+<meta name="theme-color" content="#ff9d25">
+<link rel="canonical" href="https://software.withsasquatch.com/makingroceries/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://software.withsasquatch.com/makingroceries/">
+<meta property="og:title" content="Makin’ Groceries: walk the store once">
+<meta property="og:description" content="A grocery list that puts itself in the order you walk the aisles. Try it right on the page.">
+<meta property="og:image" content="https://software.withsasquatch.com/makingroceries/img/share.png">
+<meta property="og:image:alt" content="A store map with one clean loop through the aisles, beside the words Walk the store once">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#more">Skip the demo</a>
+
+<header class="hero">
+  <div class="top"><span class="name"><img src="icon.png" width="44" height="44" alt="">Makin’ Groceries</span><a href="support/">Support</a></div>
+
+  <div class="pitch">
+    <h1>Walk the store once.</h1>
+    <p>Makin’ Groceries puts your list in the order you walk the aisles, so you stop doubling back for the eggs. For iPhone and iPad.</p>
+    {{BUY:hero|Get it on the App Store}}
+    <!--price--><p class="price">{{PRICE}} a year. No ads, no account.</p><!--/price-->
+    <!--free--><p class="price">No ads, no account.</p><!--/free-->
+  </div>
+
+  <div class="demo" id="demo" role="group" aria-label="A grocery list you can try">
+    <div class="list">
+      <p class="next" id="next" role="status"></p>
+      <button class="sort" id="sort" type="button">Put it in aisle order</button>
+      <div class="rows" id="rows"></div>
+      <form id="add"><label class="hidden" for="what">Add items</label><input id="what" autocomplete="off" enterkeyhint="done" maxlength="120" placeholder="limes, 2 bread"><button type="submit" aria-label="Add to the list">Add</button></form>
+      <div class="done" id="done" hidden>
+        <h2 id="praise" tabindex="-1">Got everything.</h2>
+        <p id="saved"></p>
+        {{BUY:done|Get the app}}
+        <button class="again" id="again" type="button">Start over</button>
+      </div>
+    </div>
+    <div class="map">
+      <div class="shops" role="group" aria-label="Choose a store"><button type="button" data-shop="0" aria-pressed="true">Your store</button><button type="button" data-shop="1" aria-pressed="false">Your other store</button></div>
+      <svg id="floor" viewBox="0 0 420 488" role="img" aria-label="A map of the store with your route through it"></svg>
+      <p class="walk" id="walk" role="status"></p>
+    </div>
+  </div>
+</header>
+
+<main id="more">
+  <section class="money">
+    <div class="words">
+      <h2>It remembers what things cost.</h2>
+      <p class="lead">Take a photo of your receipt and the prices fill in. After that, the list shows when something was cheaper at another store you shop at. Plan the Trip can move it there, but only if you’re already going, so you never add a stop to save forty cents.</p>
+    </div>
+    <div class="phone tilt"><img src="img/receipt.jpg" width="480" height="1043" loading="lazy" alt="Prices read from a photo of a receipt, matched to the list. Two uncertain matches are switched off"></div>
+    <div class="shelf" role="img" aria-label="Example prices. Cheddar is $4.50 here and $3.98 at your other store. Bananas are 29 cents here and 22 there. Milk is $3.49 here and $3.09 there.">
+      <div class="tag"><b>Cheddar</b><span>$4.50</span><em>Other store: $3.98</em></div>
+      <div class="tag"><b>Bananas</b><span>$0.29</span><em>Other store: $0.22</em></div>
+      <div class="tag"><b>Milk</b><span>$3.49</span><em>Other store: $3.09</em></div>
+    </div>
+    <p class="note">Example prices. Yours come from your own receipts.</p>
+  </section>
+
+  <section class="kitchen">
+    <div class="phone cut"><img src="img/kitchen.jpg" width="480" height="640" loading="lazy" alt="The Kitchen tab. Baby spinach and mushrooms say Use tomorrow"></div>
+    <div class="words">
+      <h2>And what’s in the fridge.</h2>
+      <p class="lead">Check something off and the app knows it’s at home. It nudges you before the spinach goes, then shows which of your saved meals would use it up. Add whatever’s missing in one tap.</p>
+      <p class="lead">Saving a meal is quick: paste a recipe link, or take a picture of the cookbook.</p>
+    </div>
+  </section>
+
+  <section class="house">
+    <div class="words">
+      <h2>One list for the whole house.</h2>
+      <p class="lead">Share it with your family and everyone sees the same list. Someone adds coffee at home, and it turns up while you’re in the store. One subscription covers up to five other people in your Apple Family Sharing group. Everyone needs the app and iCloud.</p>
+      <p class="lead">Your phone keeps count on the lock screen while you shop, so you don’t have to unlock it with your hands full.</p>
+    </div>
+    <div class="lock"><img src="img/lock.jpg" width="480" height="150" loading="lazy" alt="The lock screen while shopping: 16 of 19 left, next is baby spinach"></div>
+  </section>
+
+  <section class="also">
+    <h2>Also in the cart</h2>
+    <dl>
+      <div><dt>Scan as you go</dt><dd>Scan a barcode to add something, or to check it off.</dd></div>
+      <div><dt>Foods you avoid</dt><dd>List them once and scanned products get flagged. Product data can be wrong, so still read the label.</dd></div>
+      <div><dt>You’ve arrived</dt><dd>Save a store’s location and get your list for it when you pull up.</dd></div>
+      <div><dt>Say it</dt><dd>“Milk, two limes and a dozen eggs” goes on as three things.</dd></div>
+      <div><dt>More than food</dt><dd>Hardware stores, pet stores, packing lists, gifts and the kids’ clothing sizes.</dd></div>
+      <div><dt>Something to save for</dt><dd>Put money toward the big things, and see about when you’ll get there.</dd></div>
+    </dl>
+  </section>
+
+  <section class="till">
+    <div class="receipt">
+      <p class="shop">MAKIN’ GROCERIES</p>
+      <ul>
+        <li><span>Ads</span><span>0</span></li>
+        <li><span>Accounts to create</span><span>0</span></li>
+        <li><span>Trackers</span><span>0</span></li>
+      </ul>
+      <!--price--><p class="total"><span>Total, per year</span><span>{{PRICE}}</span></p><!--/price-->
+      {{BUY:till|Get Makin’ Groceries}}
+    </div>
+    <div class="answers">
+      <h2>Before you buy</h2>
+      <dl>
+        <div><dt>How does it know my store?</dt><dd>You drag the aisles into the order you walk them, once per store. Or just shop: after a few trips it learns your route from the order you check things off.</dd></div>
+        <div><dt>Do I have to type prices in?</dt><dd>No. Prices are optional, and a photo of a receipt fills them in. The photo is read on your device and never uploaded.</dd></div>
+        <div><dt>What does it run on?</dt><dd>iPhone or iPad with iOS 26 or iPadOS 26. Your list can stay the same on all of them through your own iCloud.</dd></div>
+        <div><dt>What if the store has no signal?</dt><dd>Your list is on your phone, so it works anyway. Only things like barcode lookups, recipe links and syncing need the internet.</dd></div>
+        <div><dt>What do you learn about me?</dt><dd>Nothing. Your lists stay on your devices, and in iCloud if you turn on syncing or sharing. The <a href="privacy/">privacy policy</a> has the details.</dd></div>
+        <!--free--><div><dt>Is there an Android version?</dt><dd>No, it’s only for iPhone and iPad.</dd></div><!--/free-->
+        <!--price--><div><dt>What if it isn’t for me?</dt><dd>It’s a yearly subscription through Apple, and you can cancel it in your App Store account. Apple handles refunds too. You can ask for one at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</dd></div><!--/price-->
+      </dl>
+    </div>
+  </section>
+</main>
+
+<section class="end">
+  <h2>What do you need from the store?</h2>
+  <div class="close">
+    {{BUY:end|Get Makin’ Groceries}}
+    <!--out--><div class="scan"><img src="img/qr.svg" width="116" height="116" alt="QR code for Makin’ Groceries in the App Store"><span>On a computer? Point your iPhone’s camera here to open it in the App Store.</span></div><!--/out-->
+  </div>
+</section>
+
+<footer><span>Makin’ Groceries, from <a href="https://software.withsasquatch.com/">WithSasquatch.com</a></span><a href="support/">Support</a><a href="privacy/">Privacy policy</a><a href="mailto:makingroceries@withsasquatch.com">makingroceries@withsasquatch.com</a></footer>
+
+<!--out--><div class="bar" id="bar">{{BUY:bar|Get the app}}</div><!--/out-->
+<script type="application/json" id="rules">{{RULES}}</script>
+<script src="walk.js"></script>
+</body>
+</html>
