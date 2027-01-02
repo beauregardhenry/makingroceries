@@ -6,19 +6,37 @@
 The output goes in the makingroceries/ folder of the beauregardhenry/software repository, which
 GitHub Pages serves at https://software.withsasquatch.com/makingroceries/. The policy and support
 pages are rendered from docs/privacy-policy.md and docs/support.md, so edit those files and rebuild
-rather than editing the HTML. Everything already in <output-dir> except .git is replaced.
+rather than editing the HTML. The front page comes from docs/site, and its demo sorts items with the
+app's own words, read from Grocery/Shared/ProductLookup.swift. Everything already in <output-dir>
+except .git is replaced.
+
+scripts/make-site-art.py makes the QR code and the picture shown with shared links.
 
 Needs macOS: the icon is resized with sips.
 """
 import html
+import json
 import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
+if len(sys.argv) != 2:
+    sys.exit("usage: python3 scripts/build-site.py <output-dir>")
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]).resolve()
+if OUT == ROOT or OUT in ROOT.parents:
+    sys.exit(f"{OUT} contains this repository, and building there would erase it.")
+
+RELEASED = True       # in the App Store since January 2, 2027. False makes the buttons say it is coming soon
+PRICE = "$20"         # for a year, as the App Store shows it. If it's empty the page doesn't mention a price
+APP_ID = "6831471605"
+STORE = f"https://apps.apple.com/app/apple-store/id{APP_ID}"
+# Apple's number for this developer, from App Store Connect > Analytics > Campaigns. With it, Campaigns tells
+# sales from each button apart ("site-hero", "site-done"...), once five people have come through one.
+PROVIDER = "129715574"
 
 STYLE = """
 :root{--bg:#fff;--fg:#2b2b36;--muted:#62626f;--accent:#b04300;--card:#fff4e8}
@@ -120,18 +138,40 @@ subprocess.run(["sips", "-Z", "256", ROOT / "Grocery/Sources/Assets.xcassets/App
     "How to reach Makin' Groceries, and short answers about iCloud Sync, Family Sharing, backups and barcode lookups.",
     depth=1))
 
-landing = """
-<h1>A grocery list for how you actually shop.</h1>
-<p class="muted">Makin' Groceries keeps a list for each store, in the order you walk the aisles. Scan barcodes,
-plan meals, track prices against a budget, and share one list with your family. For iPhone and iPad.</p>
-<div class="card">
-<p><strong>Private by design.</strong> Your lists stay on your devices and, if you turn on syncing or sharing, in iCloud.
-There are no ads, no tracking and no accounts to create.</p>
-<p><a href="privacy/">Read the privacy policy</a></p>
-</div>
-<p>Questions or ideas? <a href="support/">Get support</a> or email
-<a href="mailto:makingroceries@withsasquatch.com">makingroceries@withsasquatch.com</a>.</p>
-"""
-(OUT / "index.html").write_text(page("Makin' Groceries", landing,
-    "Makin' Groceries is a grocery list for iPhone and iPad, with a list for each store in the order you walk the aisles."))
-print("Built", OUT)
+released = RELEASED
+
+
+def rules():
+    """The app's words for each aisle, in the order it checks them."""
+    source = (ROOT / "Grocery/Shared/ProductLookup.swift").read_text()
+    table = source[source.index("private static let rules"):source.index("static func guess(fromCategories")]
+    found = [[aisle, re.findall(r'"([^"]+)"', words)] for aisle, words in re.findall(r"\(\.(\w+), \[(.*?)\]\)", table, flags=re.S)]
+    if len(found) < 10:
+        sys.exit("Couldn't read the aisle words in ProductLookup.swift")
+    return json.dumps(found, separators=(",", ":"))
+
+
+def keep(text, tag, wanted):
+    """Leaves in, or takes out, the parts between <!--tag--> and <!--/tag-->."""
+    return re.sub(rf"<!--{tag}-->(.*?)<!--/{tag}-->", lambda m: m[1] if wanted else "", text, flags=re.S)
+
+
+def buy(match):
+    where, words = match[1], match[2]
+    if released:
+        link = html.escape(f"{STORE}?pt={PROVIDER}&ct=site-{where}&mt=8")
+        return f'<a class="buy" href="{link}">{words}</a>'
+    tell = "mailto:makingroceries@withsasquatch.com?subject=Tell%20me%20when%20Makin%E2%80%99%20Groceries%20is%20out"
+    return f'<span class="buy soon">Coming soon to the App Store</span>\n<a class="tell" href="{tell}">Email me when it’s out</a>'
+
+
+shutil.copytree(ROOT / "docs/site", OUT, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".*", "share.html"))
+landing = (ROOT / "docs/site/index.html").read_text()
+for tag, wanted in ("out", released), ("price", bool(PRICE)), ("free", not PRICE):
+    landing = keep(landing, tag, wanted)
+landing = re.sub(r"\{\{BUY:(\w+)\|(.+?)\}\}", buy, landing)
+landing = landing.replace("{{PRICE}}", PRICE).replace("{{APPID}}", APP_ID).replace("{{RULES}}", rules())
+if "{{" in landing:
+    sys.exit("docs/site/index.html has something left to fill in: " + landing[landing.index("{{"):][:60])
+(OUT / "index.html").write_text(landing)
+print("Built", OUT, "with App Store links" if released else "without App Store links: the app isn't out")
