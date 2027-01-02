@@ -1,0 +1,177 @@
+<!doctype html>
+<!-- The App Store header and search results pictures. scripts/make-store-art.py saves this page as header.png and search.png.
+     Open it in a browser with #header or #search; add -safe to outline the part Apple promises to show. -->
+<html lang="en"><meta charset="utf-8"><title>App Store pictures</title>
+<style>html,body{margin:0;background:#fff;overflow:hidden}svg{display:block}text{font-family:ui-rounded,"SF Pro Rounded",system-ui;font-weight:900}</style>
+<div id="art"></div>
+<script>
+"use strict";
+var INK = "#2b2a35", defs = "", made = {}, seed = 7;
+function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+function pick(a) { return a[Math.floor(rnd() * a.length)]; }
+function mix(hex, to, k) {
+  var a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16), s = "#";
+  [16, 8, 0].forEach(function (n) { var x = a >> n & 255, y = b >> n & 255; s += Math.round(x + (y - x) * k).toString(16).padStart(2, "0"); });
+  return s;
+}
+// A fill lit from the upper left. across: for round things standing up, like bottles.
+function lit(c, across) {
+  var id = "g" + c.slice(1) + (across ? "x" : "");
+  if (!made[id]) {
+    made[id] = 1;
+    defs += across
+      ? '<linearGradient id="' + id + '"><stop stop-color="' + mix(c, "#ffffff", .12) + '"/><stop offset=".25" stop-color="' + mix(c, "#ffffff", .38) + '"/><stop offset=".5" stop-color="' + c + '"/><stop offset="1" stop-color="' + mix(c, "#2a1030", .34) + '"/></linearGradient>'
+      : '<linearGradient id="' + id + '" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="' + mix(c, "#ffffff", .32) + '"/><stop offset=".45" stop-color="' + c + '"/><stop offset="1" stop-color="' + mix(c, "#2a1030", .26) + '"/></linearGradient>';
+  }
+  return "url(#" + id + ")";
+}
+function P(d, c, o) { o = o || {}; return '<path d="' + d + '" fill="' + (c ? (o.flat ? c : lit(c, o.x)) : "none") + '" stroke="' + (o.s || INK) + '" stroke-width="' + (o.w === undefined ? 7 : o.w) + '" stroke-linejoin="round" stroke-linecap="round"' + (o.o ? ' opacity="' + o.o + '"' : "") + "/>"; }
+function R(x, y, w, h, r, c, o) { return P("M" + (x + r) + " " + y + "h" + (w - 2 * r) + "q" + r + " 0 " + r + " " + r + "v" + (h - 2 * r) + "q0 " + r + " " + -r + " " + r + "h" + (2 * r - w) + "q" + -r + " 0 " + -r + " " + -r + "v" + (2 * r - h) + "q0 " + -r + " " + r + " " + -r + "Z", c, o); }
+function C(x, y, rx, c, o, ry) { ry = ry || rx; return P("M" + (x - rx) + " " + y + "a" + rx + " " + ry + " 0 1 0 " + 2 * rx + " 0a" + rx + " " + ry + " 0 1 0 " + -2 * rx + " 0Z", c, o); }
+function shine(d, w, o) { return P(d, null, { s: "#ffffff", w: w || 9, o: o || .65 }); }
+var bare = { w: 0, flat: 1 };
+
+// Everything in the store stands on 0,0 and is about 200 tall. [width, drawing]
+var GOODS = {
+  apple: [130, function (c) { c = c || "#e0352b"; return P("M0-112c-26-18-68-4-68 46C-68-20-38 0-18 0-8 0-6-4 0-4S8 0 18 0C38 0 68-20 68-66 68-116 26-130 0-112Z", c) + P("M0-112c0-16 4-26 12-36", null, { w: 9 }) + P("M8-128c12-24 34-26 46-22-4 18-24 32-46 22Z", "#3f9b45", { w: 6 }) + shine("M-46-76c2-12 8-20 16-24", 10); }],
+  orange: [130, function () { return C(0, -64, 64, "#ff9a1f") + P("M0-126c8-18 28-22 42-16-6 14-24 24-42 16Z", "#3f9b45", { w: 6 }) + shine("M-40-82c4-12 12-20 22-24", 10); }],
+  bananas: [190, function () { return P("M-86-96C-70-20 20 14 88-22c8-5 6-18-4-20C20-40-34-70-52-122c-4-12-36 8-34 26Z", "#f6b81a") + P("M-74-112C-50-44 24-14 90-52c8-6 4-18-6-18C26-72-24-92-44-134c-6-12-32 8-30 22Z", "#ffd43a") + P("M-76-112l-6-30 22-8 16 18Z", "#8a6a2a", { w: 6 }) + shine("M-40-100c16 24 44 36 72 38", 8); }],
+  carrots: [170, function () { var s = ""; [[-30, -14], [30, 12], [0, 0]].forEach(function (k) { s += '<g transform="translate(' + k[0] + ' 0) rotate(' + k[1] + ')">' + P("M0-132c-10-30-26-40-36-42M0-132c0-30 0-44 2-56M0-132c12-26 26-36 38-38", null, { s: INK, w: 20 }) + P("M0-132c-10-30-26-40-36-42M0-132c0-30 0-44 2-56M0-132c12-26 26-36 38-38", null, { s: "#4cae4f", w: 10 }) + P("M-26-118c0-20 52-20 52 0C26-70 10-10 0-2-10-10-26-70-26-118Z", "#ff8420") + P("M-20-88h18M4-62h14M-12-44h10", null, { w: 5, s: "#b94c00" }) + "</g>"; }); return s; }],
+  broccoli: [170, function () { return P("M-24-70C-22-40-30-14-34 0h68C30-14 22-40 24-70Z", "#a5cf6d") + P("M-56-64c-34 0-38-46-10-54-8-32 30-48 48-32C-6-178 40-170 42-142c30-8 50 26 30 46 10 28-28 44-44 28-18 20-44 18-50 2-10 10-24 10-34 2Z", "#3c9a46") + P("M-36-104c8-10 20-10 26-2M10-130c10-8 22-4 26 6M18-88c8-8 20-6 24 2", null, { w: 6, s: "#1f6a31" }); }],
+  tomato: [130, function () { return C(0, -56, 66, "#e93a2e", {}, 56) + P("M0-108c-14-6-30-4-38 6 14 2 22 8 26 18 4-8 8-12 12-14 4 2 8 6 12 14 4-10 12-16 26-18-8-10-24-12-38-6Z", "#3f9b45", { w: 6 }) + shine("M-46-62c0-12 4-20 10-26", 9); }],
+  loaf: [190, function () { return P("M-88-80c-16-36 10-64 44-60h92c34-4 58 24 40 60V-10q0 10-10 10H-78q-10 0-10-10Z", "#d98f3d") + P("M-52-132c-4 20-4 34 4 48M2-138c-4 20-4 34 4 48M54-134c-4 20-4 32 4 46", null, { w: 9, s: "#8f5518" }) + shine("M-72-104c2-10 8-16 16-18", 9); }],
+  baguettes: [140, function () { return '<g transform="rotate(-10)">' + P("M-50-10c-10-60-10-130 6-176 6-16 30-16 34 0C4-140 4-70-6-10Z", "#c97a2b") + "</g>" + '<g transform="rotate(8)">' + P("M0-6c-10-70-8-150 10-200 6-16 30-16 36 0C62-156 60-76 50-6Z", "#e39a46") + P("M12-160l28-14M10-120l34-16M10-78l36-16", null, { w: 7, s: "#8f5518" }) + "</g>" + P("M-62-84H66L54 0H-50Z", "#f5e6cf") + P("M-60-62H64", null, { w: 5, s: "#cbb590" }); }],
+  croissant: [180, function () { return P("M-86-24c-4-60 36-96 86-96s90 36 86 96c-2 22-32 26-42 4-8-18-22-28-44-28s-36 10-44 28c-10 22-40 18-42-4Z", "#e09a42") + P("M-58-74l26 32M-22-112l6 62M22-112l-6 62M58-74L32-42", null, { w: 7, s: "#94581a" }) + shine("M-62-58c6-14 14-22 24-28", 8); }],
+  milk: [120, function () { return P("M-54 0V-128l24-44h60l24 44V0Z", "#ffffff") + R(-34, -200, 68, 34, 6, "#2f86e8") + P("M-54-128H54M-30-172l8 44M30-172l-8 44", null, { w: 6 }) + P("M-54-92C-30-112-10-72 16-90 34-102 46-98 54-90V0H-54Z", "#2f86e8") + P("M0-66c14 18 20 28 20 38a20 20 0 0 1-40 0c0-10 6-20 20-38Z", "#ffffff", bare); }],
+  eggs: [210, function () { var s = ""; [-66, -22, 22, 66].forEach(function (x, i) { s += P("M" + (x - 27) + "-60c0-34 14-54 27-54s27 20 27 54Z", i % 2 ? "#f3d2ae" : "#fff3e2"); }); return s + P("M-104-68H104L92-8q-2 8-10 8H-82q-8 0-10-8Z", "#8d95a8") + P("M-60-66l6 30M-20-66l4 30M20-66l-4 30M60-66l-6 30", null, { w: 6, s: "#5c6376" }); }],
+  cheese: [180, function () { return P("M-88-56L60-128c20 8 30 30 30 56Z", "#ffd95a") + P("M-88-56H90V0H-88Z", "#ffc42e") + C(-40, -28, 13, "#dd9410", { w: 5 }) + C(26, -24, 17, "#dd9410", { w: 5 }) + C(44, -84, 11, "#dd9410", { w: 5 }, 8); }],
+  yogurt: [110, function (c) { c = c || "#ee5f8c"; return P("M-46-100H46L34 0H-34Z", "#ffffff") + P("M-43-76H43L37-26H-37Z", c, { w: 0 }) + R(-54, -118, 108, 24, 8, c) + C(0, -50, 13, "#ffffff", bare); }],
+  fish: [200, function () { return P("M50-54l48-44c4 30 4 58 0 88Z", "#4f9fd0") + P("M-94-52C-60-112 20-116 66-54 20 4-60 0-94-52Z", "#74bfe8") + P("M-46-88c14 22 14 48 0 72", null, { w: 6, s: "#2c6d98" }) + C(-62, -60, 7, INK, bare) + P("M-16-66c8 6 8 14 0 20M14-66c8 6 8 14 0 20", null, { w: 6, s: "#2c6d98" }); }],
+  steak: [190, function () { return P("M-90-50C-96-110-30-130 14-112 60-94 98-80 88-38 78 4 20 2-10-4-50-12-86-6-90-50Z", "#ffe2d6") + P("M-70-52C-72-94-26-108 10-94 46-80 76-68 68-42 58-14 18-18-10-22-40-28-68-24-70-52Z", "#dd4438", { w: 5 }) + P("M-30-78c20 4 34 18 62 18M-36-48c18 0 26 8 44 8", null, { w: 7, s: "#ffc9bd" }); }],
+  drumstick: [170, function () { return P("M20-50l44 30c8-8 24-4 22 10 12 8 0 24-12 18-12 6-22-8-14-18L8-34Z", "#fff6e6") + P("M30-36C10-10-40-14-64-44c-26-34-10-84 30-90 46-6 82 50 64 98Z", "#d9823a") + shine("M-58-84c4-14 12-22 24-26", 10); }],
+  jar: [120, function (c) { c = c || "#d83a3a"; return P("M-50-118q0-14 14-14h72q14 0 14 14V-14Q50 0 36 0h-72q-14 0-14-14Z", c, { x: 1 }) + R(-44, -160, 88, 32, 7, "#f2c14b", { x: 1 }) + R(-50, -96, 100, 58, 0, "#fff8ea", { w: 5 }) + C(0, -67, 17, c, { w: 0 }); }],
+  can: [110, function (c) { c = c || "#2e9d6a"; return P("M-46-116V-12c0 16 92 16 92 0v-104Z", "#c9ced8", { x: 1 }) + P("M-46-98c0 14 92 14 92 0v68c0 14-92 14-92 0Z", c, { x: 1, w: 5 }) + C(0, -116, 46, "#e6e9ef", {}, 13) + C(0, -58, 18, "#ffffff", bare); }],
+  cereal: [130, function (c) { c = c || "#f0932b"; return R(-60, -190, 120, 190, 8, c) + P("M-60-150H60", null, { w: 5, o: .35 }) + C(0, -84, 38, "#ffffff", { w: 5 }, 30) + C(-12, -88, 9, "#e9a13b", { w: 4 }) + C(12, -80, 9, "#e9a13b", { w: 4 }) + R(-40, -180, 80, 18, 8, "#ffffff", bare); }],
+  pasta: [120, function () { return P("M-44-170H44l10 20V-10q0 10-10 10h-88q-10 0-10-10V-150Z", "#3b62c4") + R(-34, -128, 68, 88, 10, "#ffe08a", { w: 5 }) + P("M-20-124v80M-6-124v80M8-124v80M22-124v80", null, { w: 5, s: "#d79a24" }) + P("M-54-150H54", null, { w: 5 }); }],
+  coffee: [130, function () { return P("M-52-176H52L58-10q0 10-10 10h-96q-10 0-10-10Z", "#6a4128") + P("M-54-148H54", null, { w: 5 }) + R(-36, -116, 72, 72, 12, "#f6e6cf", { w: 5 }) + C(0, -80, 17, "#6a4128", { w: 0 }, 24) + P("M2-100c-10 14 8 24-4 40", null, { w: 5, s: "#f6e6cf" }); }],
+  juice: [110, function (c) { c = c || "#ff8f1c"; return P("M-20-176h40v34c0 16 26 20 26 48V-14Q46 0 32 0h-64q-14 0-14-14v-80c0-28 26-32 26-48Z", c, { x: 1 }) + R(-24, -202, 48, 30, 7, "#3f9b45", { x: 1 }) + R(-46, -84, 92, 50, 0, "#ffffff", { w: 5 }) + C(0, -59, 15, c, { w: 0 }); }],
+  soda: [100, function (c) { c = c || "#5250c4"; return P("M-34-140h68l10 16V-14L34 0h-68l-10-14v-110Z", c, { x: 1 }) + P("M-34-140h68", null, { s: "#d8dbe4", w: 10 }) + C(0, -66, 25, "#ffffff", bare) + C(-8, -72, 8, c, bare) + C(9, -62, 6, c, bare) + C(-4, -54, 5, c, bare); }],
+  peas: [150, function () { return P("M-64-150q64-16 128 0l6 146q-70 10-140 0Z", "#2e9fcb") + P("M-64-132q64-14 128 0", null, { w: 5 }) + C(0, -66, 46, "#ffffff", { w: 5 }, 40) + C(-18, -72, 14, "#58b848", { w: 5 }) + C(12, -80, 14, "#58b848", { w: 5 }) + C(4, -50, 14, "#58b848", { w: 5 }); }],
+  icecream: [150, function () { return P("M-62-96H62L52-8q-2 8-10 8h-84q-8 0-10-8Z", "#f7a8c4") + P("M-58-66H58L55-38H-55Z", "#ffffff", { w: 0, flat: 1 }) + R(-70, -126, 140, 32, 10, "#8b4a2c"); }],
+  towels: [130, function () { return P("M-54-176V-12c0 16 108 16 108 0v-164Z", "#ffffff", { x: 1 }) + C(0, -176, 54, "#eef1f6", {}, 18) + C(0, -176, 18, "#b98a5a", { w: 5 }, 7) + P("M-54-120c0 14 108 14 108 0M-54-66c0 14 108 14 108 0", null, { w: 5, s: "#7ab7d6" }); }],
+  spray: [120, function () { return P("M-34-120h60c22 16 24 40 24 62V-12Q50 0 38 0h-72q-12 0-12-12v-46c0-26 2-46 12-62Z", "#19a3a3", { x: 1 }) + R(-18, -146, 34, 28, 4, "#ffffff") + P("M-58-186H30q14 0 14 14v28H-20v-14h-38Z", "#ff8a1a") + P("M-20-144c-4 14-14 20-26 22", null, { w: 9 }) + R(-34, -84, 70, 50, 10, "#ffffff", { w: 5 }); }],
+  soap: [140, function (c) { return P("M-60-128q0-14 14-14h50l56 40V-14Q60 0 46 0h-92q-14 0-14-14Z", "#7a5bd0") + R(-44, -172, 54, 32, 7, "#ffffff") + P("M18-96q26 2 26 24v22q-26 0-26-20Z", "#4c3596", { w: 6 }) + R(-46, -74, 52, 50, 10, "#ffffff", { w: 5 }); }]
+};
+function good(name, x, y, k, turn, c) { return '<g transform="translate(' + x + " " + y + ") rotate(" + (turn || 0) + ") scale(" + (k || 1) + ')">' + GOODS[name][1](c) + "</g>"; }
+
+// The app's own aisle colors and pictures.
+var AISLES = {
+  produce: ["#248a3d", "M12 21c-4-3-6-7-5-11 2-2 8-2 10 0 1 4-1 8-5 11ZM12 9V3M12 7c-2 0-4-1-4-3M12 7c2 0 4-1 4-3", [["apple"], ["orange"], ["bananas"], ["carrots"], ["broccoli"], ["tomato"], ["apple", "#7cb83c"]]],
+  bakery: ["#8a6a43", "M5 10a4 4 0 0 1 3-6h8a4 4 0 0 1 3 6v10H5Z", [["loaf"], ["baguettes"], ["croissant"]]],
+  meat: ["#d92d23", "M3 12c4-6 10-6 14 0-4 6-10 6-14 0ZM17 12l4-4v8Z", [["fish"], ["steak"], ["drumstick"]]],
+  pantry: ["#c06a00", "M5 3h14v18H5ZM12 3v18M9.5 11v3M14.500 11v3", [["jar"], ["can"], ["cereal"], ["pasta"], ["coffee"], ["can", "#d9412f"], ["cereal", "#2d8fd5"], ["jar", "#8a4fa8"]]],
+  drinks: ["#5250c4", "M10 2h4v4l2 4v11H8V10l2-4ZM8 13h8", [["juice"], ["soda"], ["juice", "#c93a63"], ["soda", "#e8783a"], ["juice", "#e8c51f"], ["soda", "#1d9a8a"]]],
+  household: ["#137e90", "M9 14a5 5 0 1 0 .1 0ZM17 5a3 3 0 1 0 .1 0ZM18 14a2 2 0 1 0 .1 0Z", [["towels"], ["spray"], ["soap"]]],
+  frozen: ["#0a84b0", "M12 2v20M3.500 7l17 10M20.500 7l-17 10", [["peas"], ["icecream"]]],
+  dairy: ["#0068d9", "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z", [["milk"], ["eggs"], ["cheese"], ["yogurt"], ["yogurt", "#8a5fd0"]]]
+};
+function badge(key, x, y, size) { return R(x - size / 2, y - size / 2, size, size, size * .27, AISLES[key][0], { w: size * .05 }) + '<g transform="translate(' + (x - size * .34) + " " + (y - size * .34) + ") scale(" + size * .68 / 24 + ')"><path d="' + AISLES[key][1] + '" fill="none" stroke="#ffffff" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></g>'; }
+// Goods side by side from x to x+w, in little runs of the same thing, the way shelves are stocked.
+function stock(key, x, y, w, k) {
+  var s = "", at = 0, last, kinds = AISLES[key][2], row = [], total = 0;
+  while (true) {
+    var g = pick(kinds); if (g === last && kinds.length > 1) continue; last = g;
+    var n = GOODS[g[0]][0] > 160 ? 1 : pick([1, 2, 2]), wide = (GOODS[g[0]][0] + 10) * k;
+    while (n-- > 0) { if (total + wide > w) { n = -2; break; } row.push([g, wide]); total += wide; }
+    if (n === -2 || total > w - 90 * k) break;
+  }
+  var gap = (w - total) / (row.length + 1); at = gap;
+  row.forEach(function (r) { s += good(r[0][0], (x + at + r[1] / 2).toFixed(1), y, k, 0, r[0][1]); at += r[1] + gap; });
+  return s;
+}
+
+// The cart, side on, rolling right. The wheels stand on 0,0; it is 620 tall with its groceries.
+function cart() {
+  var load = good("baguettes", -168, -300, 1.25, -8) + good("cereal", -40, -300, 1.15, -4, "#2d8fd5") + good("milk", 92, -296, 1.18, 4) + good("juice", 196, -290, 1.1, 9) +
+    good("broccoli", -110, -270, 1.05, -6) + good("bananas", 12, -262, 1.0, -4) + good("apple", 128, -262, 1.0, 6) + good("orange", 214, -250, .9, 8) + good("tomato", -196, -262, .9, -6) +
+    good("loaf", -120, -168, 1.0) + good("jar", 4, -160, .95) + good("peas", 110, -160, .9) + good("apple", -8, -230, .8, 0, "#7cb83c");
+  function wires(w, c) {
+    var s = "";
+    [-218, -146, -74, -2, 70, 142, 214].forEach(function (x, i) { var b = -184 + i * 62; s += "M" + x * 1.14 + "-" + (372 - i * 5) + "L" + b + "-152"; });
+    s += "M-246-316L246-292M-232-262L236-244M-216-206L214-196";
+    return P(s, null, { s: c, w: w });
+  }
+  var frame = "M-400-470H-322Q-292-470-284-440L-206-152H224L282-340-262-372M-206-152L-236-92Q-240-70-214-70H236";
+  return '<ellipse cx="6" cy="6" rx="330" ry="26" fill="#3a1500" opacity=".34"/>' + P("M-262-372L282-340 224-152H-206Z", "#7b4a24", { flat: 1, w: 0, o: .55 }) + load +
+    P("M-262-372L282-340 224-152H-206Z", "#ffffff", { flat: 1, w: 0, o: .16 }) + wires(17, INK) + wires(8, "#f4f6fb") +
+    P(frame, null, { s: INK, w: 40 }) + P(frame, null, { s: "#eef1f7", w: 23 }) + P("M-262-378L280-346M-200-158H220", null, { s: "#ffffff", w: 7, o: .9 }) +
+    P("M-414-470H-334", null, { s: INK, w: 56 }) + P("M-414-470H-334", null, { s: "#ff7a10", w: 38 }) + P("M-416-478H-340", null, { s: "#ffc58a", w: 8 }) +
+    [-176, 190].map(function (x) { return C(x, -38, 40, "#3a3947", { w: 9 }) + C(x, -38, 17, "#eef1f7", { w: 6 }); }).join("");
+}
+
+function svg(w, h, body, safe) {
+  var box = location.hash.indexOf("safe") > 0 ? '<rect x="' + safe[0] + '" y="' + safe[1] + '" width="' + safe[2] + '" height="' + safe[3] + '" fill="none" stroke="#f0f" stroke-width="8"/>' : "";
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '"><defs>' + defs + "</defs>" + body + box + "</svg>";
+}
+
+function header() {
+  var W = 3840, H = 1646, s = "", FLOOR = 1030;
+  defs += '<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#ffc24f"/><stop offset=".6" stop-color="#ff9327"/><stop offset="1" stop-color="#e8640a"/></linearGradient>' +
+    '<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#f0c79a"/><stop offset=".3" stop-color="#ffe7c8"/><stop offset="1" stop-color="#f7bd80"/></linearGradient>' +
+    '<radialGradient id="glow"><stop stop-color="#fff3cf" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe0a0" stop-opacity=".45"/><stop offset="1" stop-color="#ffd080" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#5a2200" stop-opacity=".5"/><stop offset="1" stop-color="#5a2200" stop-opacity="0"/></linearGradient>' +
+    '<radialGradient id="edge" cx=".5" cy=".5" r=".62"><stop offset=".45" stop-color="#a03c00" stop-opacity="0"/><stop offset="1" stop-color="#8a3000" stop-opacity=".4"/></radialGradient>' +
+    '<filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3.2"/></filter><filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>';
+  s += '<rect width="3840" height="1646" fill="url(#wall)"/>';
+  var back = "", keys = ["frozen", "drinks", "produce", "bakery", "dairy", "pantry", "meat", "household"], bw = 520, x0 = (W - keys.length * bw) / 2;
+  keys.forEach(function (key, i) {
+    var x = x0 + i * bw, c = AISLES[key][0];
+    back += R(x + 8, 210, bw - 16, FLOOR - 196, 18, mix(c, "#3a1c10", .5), { w: 9, flat: 1 });
+    [0, 1, 2].forEach(function (r) {
+      var y = 484 + r * 252;
+      back += '<rect x="' + (x + 30) + '" y="' + (y - 232) + '" width="' + (bw - 60) + '" height="90" fill="url(#shade)"/>' + stock(key, x + 34, y, bw - 68, .98) + R(x + 16, y - 2, bw - 32, 30, 8, "#fff3df", { w: 7 }) + R(x + 60, y + 4, 62, 17, 4, c, { w: 0, flat: 1 }) + R(x + bw - 150, y + 4, 62, 17, 4, c, { w: 0, flat: 1 });
+    });
+    back += R(x - 2, 70, bw + 4, 166, 26, c, { w: 9 }) + R(x + bw / 2 - 64, 89, 128, 128, 34, "#ffffff", { w: 0, flat: 1 }) + badge(key, x + bw / 2, 153, 112);
+  });
+  s += '<g filter="url(#soft)">' + back + "</g>";
+  s += '<rect y="' + FLOOR + '" width="3840" height="700" fill="url(#floor)"/>';
+  var lines = ""; for (var i = -14; i <= 14; i++) lines += "M" + (1920 + i * 190) + " " + FLOOR + "L" + (1920 + i * 560) + " 1660";
+  [1062, 1112, 1186, 1296, 1452].forEach(function (y) { lines += "M0 " + y + "H3840"; });
+  s += P(lines, null, { s: "#d99553", w: 5, o: .55 }) + '<rect y="' + FLOOR + '" width="3840" height="90" fill="url(#shade)"/>' + P("M0 " + FLOOR + "H3840", null, { w: 9 });
+  s += '<ellipse cx="1920" cy="820" rx="1180" ry="700" fill="url(#glow)" opacity=".42"/>';
+  // the route: in from the left, under the cart, and off to the right
+  var road = "M-60 1560C360 1560 560 1420 820 1290S1400 1140 1920 1140s900 10 1260 130 480 250 760 250";
+  s += '<g opacity=".3" filter="url(#blur)">' + P(road, null, { s: "#7a2c00", w: 74 }) + "</g>" + P(road, null, { s: "#c64a00", w: 62 }) + P(road, null, { s: "#ff7a10", w: 46 }) + P(road, null, { s: "#ffb870", w: 10, o: .9 });
+  [[700, 1353], [3090, 1242]].forEach(function (p) { s += C(p[0], p[1], 48, "#ffffff", { s: "#c64a00", w: 20 }, 34); });
+  s += '<rect width="3840" height="1646" fill="url(#edge)"/>';
+  s += '<g transform="translate(1972 1146) scale(1.12)">' + cart() + "</g>";
+  return svg(W, H, s, [1097, 493, 1646, 661]);
+}
+
+function search() {
+  var W = 3840, H = 2560, s = "";
+  defs += '<linearGradient id="tiles" x2=".4" y2="1"><stop stop-color="#fff0d9"/><stop offset="1" stop-color="#ffd3a0"/></linearGradient><filter id="drop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="26" stdDeviation="18" flood-color="#6a2400" flood-opacity=".38"/></filter><filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>' +
+    '<radialGradient id="edge" cx=".5" cy=".5" r=".72"><stop offset=".5" stop-color="#b94c00" stop-opacity="0"/><stop offset="1" stop-color="#a03c00" stop-opacity=".5"/></radialGradient>';
+  s += '<rect width="3840" height="2560" fill="url(#tiles)"/>';
+  var lines = ""; for (var i = 0; i < 17; i++) lines += "M" + (i * 240) + " 0V2560"; for (i = 0; i < 12; i++) lines += "M0 " + (i * 240 - 40) + "H3840";
+  s += P(lines, null, { s: "#eeb478", w: 6, o: .55 });
+  function unit(key, x, y, w) {     // y is where the goods stand
+    return '<g filter="url(#drop)">' + R(x, y - 60, w, 200, 34, "#ffffff", { w: 10 }) + "</g>" + R(x + 22, y - 42, w - 44, 76, 20, mix(AISLES[key][0], "#ffffff", .55), { w: 0, flat: 1 }) + stock(key, x + 30, y + 14, w - 60, 1.22) + badge(key, x + w / 2, y + 124, 138);
+  }
+  // in at the top right, back along the top, down, across under the sign, down, and out along the bottom
+  var road = "M3900 580H610Q470 580 470 720V1650Q470 1790 610 1790H3230Q3370 1790 3370 1930V2300Q3370 2440 3230 2440H-60";
+  s += unit("frozen", 640, 330, 800) + unit("dairy", 1520, 330, 800) + unit("drinks", 2400, 330, 800);
+  s += unit("household", -420, 1000, 740) + unit("drinks", -420, 1700, 740) + unit("bakery", 3520, 1240, 740) + unit("dairy", 3520, 1990, 740);
+  s += unit("produce", 842, 1560, 640) + unit("meat", 2440, 1560, 560);
+  s += '<g opacity=".3" filter="url(#blur)" transform="translate(0 14)">' + P(road, null, { s: "#7a2c00", w: 90 }) + "</g>" + P(road, null, { s: "#c64a00", w: 84 }) + P(road, null, { s: "#ff7a10", w: 62 }) + P(road, null, { s: "#ffc58a", w: 12, o: .9 });
+  [[2800, 580], [1920, 580], [1040, 580], [470, 1120], [1162, 1790]].forEach(function (p) { s += C(p[0], p[1], 62, "#1f9a45", { s: "#ffffff", w: 16, flat: 1 }) + P("M" + (p[0] - 27) + " " + (p[1] + 2) + "l19 20 36-42", null, { s: "#ffffff", w: 17 }); });
+  [[2720, 1790], [3370, 2110], [2790, 2440], [1920, 2440], [1050, 2440]].forEach(function (p) { s += C(p[0], p[1], 52, "#ffffff", { s: "#c64a00", w: 22, flat: 1 }); });
+  s += unit("household", 660, 2210, 780) + unit("bakery", 1530, 2210, 780) + unit("pantry", 2400, 2210, 780);
+  s += '<rect width="3840" height="2560" fill="url(#edge)"/>';
+  s += '<g filter="url(#drop)">' + R(850, 782, 2140, 318, 84, INK, { flat: 1, s: "#ff8a1a", w: 20 }) + "</g>";
+  s += '<text x="1920" y="1016" font-size="212" fill="#fff" text-anchor="middle" letter-spacing="-3">Walk the store <tspan fill="#ffae45">once.</tspan></text>';
+  s += '<g transform="translate(1978 1786) scale(1.02)">' + cart() + "</g>";
+  return svg(W, H, s, [836, 765, 2168, 1030]);
+}
+document.getElementById("art").innerHTML = location.hash.indexOf("#search") === 0 ? search() : header();
+</script></html>
